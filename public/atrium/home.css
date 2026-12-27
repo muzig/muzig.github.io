@@ -571,3 +571,38 @@ dialog h3 {
     padding: 20px;
   }
 }
+
+.fogport {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #103952;
+  color: #fff8e7;
+  text-align: left;
+}
+.fogport:hover { color: #fff8e7; background: #12445b; }
+.fogport img {
+  width: 46%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 57%;
+  position: absolute;
+  inset: 0;
+}
+.fogport { position: relative; }
+.harbor-copy { grid-column: 2; display: grid; gap: 12px; padding: clamp(26px, 4vw, 56px); }
+.harbor-tag { color: #99e1d9; font: 600 14px/1.6 system-ui; }
+.harbor-copy strong { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.35; }
+.harbor-more { color: #ffcb80; font-weight: 650; margin-top: 8px; }
+.harbor-shot { width: 100%; display: block; margin: 18px 0; border-radius: 10px; }
+#filters { flex-wrap: wrap; }
+@media (max-width: 760px) {
+  .fogport { display: block; }
+  .fogport img { position: static; display: block; width: 100%; height: auto; aspect-ratio: 1.5; }
+  .harbor-copy { padding: 22px; font-size: 15px; }
+  #filters { gap: 4px; }
+  #filters button { padding: 5px 8px; }
+}
