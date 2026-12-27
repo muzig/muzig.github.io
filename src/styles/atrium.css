@@ -40,9 +40,12 @@ button:hover,
 a:hover {
   color: var(--red);
 }
-.wrap {
-  width: min(1140px, 89%);
-  margin: auto;
+.wrap, .hero, .status {
+  width: min(1440px, 90%);
+  margin-inline: auto;
+}
+.hero .wrap, .status .wrap {
+  width: 100%;
 }
 .row,
 nav,
@@ -119,21 +122,26 @@ nav a:first-child {
 }
 .hero {
   position: relative;
-  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  margin-block: clamp(18px, 1.8vw, 30px);
 }
+.hero .wrap, .hero canvas { grid-area: 1 / 1; }
 .hero canvas {
-  position: absolute;
-  right: 0;
-  top: 0;
-  height: 100%;
-  width: 58%;
+  justify-self: end;
+  align-self: center;
+  width: 61%;
+  height: auto;
+  aspect-ratio: 360 / 220;
   image-rendering: pixelated;
-  mask-image: linear-gradient(90deg, transparent, #000 22%);
+  border-radius: 0 14px 14px 0;
+  mask-image: linear-gradient(90deg, transparent, #000 26%);
 }
 .copy {
   position: relative;
-  padding: 85px 0 95px;
-  width: 49%;
+  padding: 24px 0;
+  width: 48%;
   pointer-events: none;
 }
 .copy a,
@@ -215,7 +223,7 @@ em {
 .switch {
   position: absolute;
   bottom: 20px;
-  right: 5.5%;
+  right: 18px;
   background: #14273bd9;
   color: white;
   border: 1px solid #ffffff55;
@@ -242,7 +250,7 @@ em {
   font-size: 14px;
 }
 .head {
-  margin: 60px 0 24px;
+  margin: 44px 0 20px;
   align-items: end;
 }
 h2 {
@@ -425,6 +433,11 @@ dialog h3 {
 .menu {
   display: none;
 }
+@media (min-width: 761px) and (max-width: 1100px) {
+  .switch { bottom: 12%; }
+  .copy p { font-size: 15px; }
+  .actions { gap: 16px; margin-top: 22px; }
+}
 @media (max-width: 920px) {
   nav {
     gap: 16px;
@@ -433,11 +446,12 @@ dialog h3 {
     font-size: 15px;
   }
   .copy {
-    padding: 65px 0;
+    padding: 16px 0;
   }
   .cards {
     gap: 14px;
   }
+  .switch { bottom: 16%; }
   .hero canvas {
     width: 55%;
   }
@@ -491,7 +505,7 @@ dialog h3 {
   }
   .copy {
     width: 100%;
-    padding: 40px 0 20px;
+    padding: 32px 0 8px;
   }
   .hello {
     font-size: 17px;
@@ -512,11 +526,13 @@ dialog h3 {
     padding: 10px 16px;
   }
   .hero {
+    margin-block: 0 16px;
     display: flex;
     flex-direction: column;
   }
   .hero canvas {
     order: 2;
+    border-radius: 0 0 12px 12px;
     position: static;
     width: 100%;
     height: auto;
@@ -575,28 +591,30 @@ dialog h3 {
 .fogport {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 46% 1fr;
+  grid-template-columns: 41% 1fr;
   align-items: center;
   overflow: hidden;
   border-radius: 14px;
-  background: #103952;
-  color: #fff8e7;
+  background: color-mix(in srgb, var(--paper), #69a69b 11%);
+  color: var(--ink);
+  border: 1px solid var(--border);
   text-align: left;
 }
-.fogport:hover { color: #fff8e7; background: #12445b; }
+.fogport:hover { color: var(--ink); border-color: #60978c; }
 .fogport img {
-  width: 46%;
+  width: 41%;
   height: 100%;
   object-fit: cover;
-  object-position: center 57%;
+  object-position: center 63%;
   position: absolute;
   inset: 0;
 }
 .fogport { position: relative; }
 .harbor-copy { grid-column: 2; display: grid; gap: 12px; padding: clamp(26px, 4vw, 56px); }
-.harbor-tag { color: #99e1d9; font: 600 14px/1.6 system-ui; }
+.harbor-tag { color: #256756; font: 600 14px/1.6 system-ui; }
+.dark .harbor-tag { color: #99e1d9; }
 .harbor-copy strong { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.35; }
-.harbor-more { color: #ffcb80; font-weight: 650; margin-top: 8px; }
+.harbor-more { color: var(--red); font-weight: 650; margin-top: 8px; }
 .harbor-shot { width: 100%; display: block; margin: 18px 0; border-radius: 10px; }
 #filters { flex-wrap: wrap; }
 @media (max-width: 760px) {
