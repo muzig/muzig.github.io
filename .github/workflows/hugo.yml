@@ -36,7 +36,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          submodules: recursive
+          # Astro builds without the archived Hugo theme.
+          submodules: false
           fetch-depth: 0
       - name: Setup Node
         uses: actions/setup-node@v4
