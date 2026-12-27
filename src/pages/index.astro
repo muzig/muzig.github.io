@@ -1,10 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import legacyPosts from '../data/legacy-posts.json';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import SiteFooter from '../components/SiteFooter.astro';
-import SiteHeader from '../components/SiteHeader.astro';
-import '../styles/home.css';
+import '../styles/atrium.css';
 
 const generated = await getCollection('blog', ({ data }) => !data.draft);
 const posts = [
@@ -22,68 +19,149 @@ const posts = [
 ].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
 const topics = [...new Set(posts.map((post) => post.category))];
-const latest = posts.at(0)?.publishedAt.slice(0, 7).replace('-', '.') ?? '2026.03';
-const formatDate = (value: string) => value.replaceAll('-', '.');
-const cardClass = (index: number, featured: boolean) => {
-  if (index === 0 || featured) return 'story featured';
-  if ([3, 4, 9, 15, 16, 21, 26, 29].includes(index)) return `story wide${index % 3 === 0 ? ' edge' : ''}`;
-  return `story${(index + 1) % 3 === 0 ? ' edge' : ''}`;
-};
 ---
 
-<BaseLayout
-  title="Muzig · Digital Field Notes"
-  description="Muzig 的独立技术写作：AI Agent、工程系统、Go 与编程语言。内容驱动结构，每个主题保留自己的视觉表达。"
->
-  <div class="home-shell">
-    <SiteHeader issue={`ISSUE ${latest}`} />
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>木白 × MUZIG · 游戏开发与 AI 实践</title>
+  <meta name="description" content="木白，7 年 SLG 游戏后端开发经验。分享 Go 服务端框架、AI Agent 工作流和独立开发实践。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2020%2022%22%20shape-rendering%3D%22crispEdges%22%3E%0A%3Cpath%20fill%3D%22%23f67539%22%20d%3D%22M14%201h4v1h1v4h-1v1h-4V6h-1V2h1z%22/%3E%0A%3Cpath%20fill%3D%22%23256756%22%20d%3D%22M8%200h2v3h2v3h2v3h-2v1h3v3h-2v1h3v2h2v2H0v-2h2v-2h3v-1H3v-3h3V9H4V6h2V3h2z%22/%3E%0A%3Cpath%20fill%3D%22%2374ae77%22%20d%3D%22M8%200h2v6H8v2H4V6h2V3h2zM6%209h4v2H7v2H3v-3h3zM5%2014h4v2H6v2H0v-2h2v-2z%22/%3E%0A%3Cpath%20fill%3D%22%23cf652f%22%20d%3D%22M8%2018h3v4H8z%22/%3E%3C/svg%3E">
+  <link rel="canonical" href="https://muzig.github.io/" />
+  <link rel="alternate" type="application/rss+xml" href="/index.xml" title="木白手记" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a class="brand" href="#" aria-label="木白 × MUZIG 首页"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 22" shape-rendering="crispEdges">
+<path fill="#f67539" d="M14 1h4v1h1v4h-1v1h-4V6h-1V2h1z"/>
+<path fill="#256756" d="M8 0h2v3h2v3h2v3h-2v1h3v3h-2v1h3v2h2v2H0v-2h2v-2h3v-1H3v-3h3V9H4V6h2V3h2z"/>
+<path fill="#74ae77" d="M8 0h2v6H8v2H4V6h2V3h2zM6 9h4v2H7v2H3v-3h3zM5 14h4v2H6v2H0v-2h2v-2z"/>
+<path fill="#cf652f" d="M8 18h3v4H8z"/></svg><span>木白 <span aria-hidden="true">×</span> <small>MUZIG</small></span></a>
+        <nav onclick="this.classList.remove('open')">
+          <a href="#">首页</a><a href="#works">作品</a><a href="#notes">手记</a><button onclick="now()">近况</button><a href="#about">关于我</a>
+        </nav>
+        <div class="row">
+          <a class="entry social" href="https://x.com/muzig012046" rel="noopener" target="_blank">在 X 关注我 ↗</a>
+          <button
+            class="menu"
+            aria-label="菜单"
+            onclick="document.querySelector('nav').classList.toggle('open')"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
     <main>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="reveal"><div class="eyebrow">Independent technical writing · Shanghai</div><h1 id="hero-title">Ideas need<br />their own<br /><em>shape.</em></h1></div>
-        <aside class="hero-note reveal"><strong>{posts.length}</strong><p>纯静态 HTML，生成式内容流水线。公共结构保持可靠，每篇文章仍可选择自己的视觉语言。</p><a class="down" href="#writing"><span aria-hidden="true">↓</span> 浏览全部文章</a></aside>
-      </section>
-      <section class="manifesto" aria-label="本站说明"><div class="manifesto-label">A small manifesto<br />关于这个站</div><div class="manifesto-text"><p>内容不该被同一个模板压平。这里让结构自动生成，同时为每个主题保留 <mark>its own shape</mark>。</p></div></section>
-      <section class="work" id="writing">
-        <div class="work-head"><h2>Selected<br />writing</h2><label class="controls"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input id="search" type="search" placeholder="搜索标题或主题…" aria-label="搜索文章" /></label></div>
-        <div class="filters" role="group" aria-label="按主题筛选">
-          <button class="filter" type="button" data-filter="all" aria-pressed="true">全部</button>
-          {topics.map((topic) => <button class="filter" type="button" data-filter={topic} aria-pressed="false">{topic}</button>)}
+      <div class="hero">
+        <canvas
+          id="scene"
+          aria-label="像素山谷，背着行囊的旅人望向远处的城堡"
+        ></canvas>
+        <div class="wrap">
+          <div class="copy">
+            <div class="hello"><i></i>你好，我是木白</div>
+            <h1>做游戏，造工具。<br />也用 <em>AI</em> 探路。</h1>
+            <p>
+              我用 Go 做游戏服务端框架，也在搭建 AI Agent 工作台。<br />这里记录我的架构设计、研发实践和独立作品。
+            </p>
+            <div class="actions">
+              <a class="cta" href="#works">看看我的作品　↓</a><a href="#notes">读木白手记 ↓</a>
+            </div>
+          </div>
         </div>
-        <div class="grid" id="stories">
-          {posts.map((post, index) => (
-            <a class={cardClass(index, post.featured)} data-topic={post.category} href={post.url} style={`--hue:${(index * 43 + 145) % 360}`}>
-              <div class="story-top"><span class="story-no">{String(index + 1).padStart(2, '0')}{index === 0 ? ' / Latest' : ''}</span><span>{post.category} · {formatDate(post.publishedAt)}</span></div>
-              <h3>{post.title}</h3>
-              <div class="story-foot"><span>{post.description || post.articleType}</span><span class="arrow">↗</span></div>
-            </a>
-          ))}
+        <button
+          class="switch"
+          id="toggle"
+          onclick="
+            night = !night;
+            document.body.classList.toggle('dark', night);
+            draw(scene, +night);
+            this.textContent = night ? '☀　切换日景' : '☾　切换夜景';
+          "
+        >
+          ☾　切换夜景
+        </button>
+      </div>
+      <div class="status">
+        <div class="wrap row">
+          <b>●　正在做</b><span>搭建游戏研发 AI Agent 工作台，探索多智能体协作与独立审查。</span><button onclick="now()">查看近况　↗</button>
         </div>
-        <p class="empty" id="empty">没有找到匹配的文章。换个关键词试试。</p>
-      </section>
+      </div>
+      <div class="wrap">
+        <div class="head" id="works">
+          <div>
+            <div class="eyebrow">01 / SELECTED WORK</div>
+            <h2>木白造物</h2>
+          </div>
+          <div class="tabs" id="filters"></div>
+        </div>
+        <div class="cards" id="cards"></div>
+        <section id="writing" aria-labelledby="notes-title">
+          <div class="head" id="notes">
+            <div>
+              <div class="eyebrow">02 / FIELD NOTES</div>
+              <h2 id="notes-title">木白手记</h2>
+            </div>
+            <a href="/index.xml" class="feed">订阅 RSS ↗</a>
+          </div>
+          <div class="note-tools">
+            <input id="search" type="search" placeholder="搜索标题、主题或关键词" aria-label="搜索文章" />
+            <select id="topic" aria-label="按主题筛选">
+              <option value="">全部主题</option>
+              {topics.map(topic => <option value={topic}>{topic}</option>)}
+            </select>
+          </div>
+          <div id="articles">
+            {posts.map(post => (
+              <a class="story article" href={post.url} data-topic={post.category} data-description={post.description}>
+                <small class="mono">{post.publishedAt}</small>
+                <strong>{post.title}</strong>
+                <span>{post.category}　↗</span>
+              </a>
+            ))}
+          </div>
+          <div class="note-end">
+            <span id="note-count" role="status">共 {posts.length} 篇</span>
+            <button type="button" id="more" aria-controls="articles" hidden>查看全部手记 ↓</button>
+          </div>
+        </section>
+        <section class="about" id="about" aria-labelledby="about-title">
+          <img class="space-banner" src="/atrium/sky.jpg" loading="lazy" alt="星空中的像素工作台、游戏手柄和 AI 小助手" />
+          <div class="profile">
+            <img class="portrait" src="/atrium/pilot.jpg" width="104" height="104" loading="lazy" alt="木白的像素宇航员头像" />
+            <div class="eyebrow">03 / ABOUT ME</div>
+            <h2 id="about-title">我是木白。</h2>
+            <p>我做了 7 年 SLG 游戏后端，主要用 Go。我设计过 RPC 通信框架，把序列化、超时和重试交给框架处理，让业务代码像调用本地方法一样调用远程服务。也设计过一套 Promise 风格的异步编程模型，让层层嵌套的回调可以按执行顺序写下来。</p>
+            <p>现在，我在搭建面向游戏研发的 AI Agent 工作台。我把各岗位的研发经验整理成可复用的技能，让不同的 Agent 分工实现、测试和审查。最近我最关心的是，任务交接时要留下哪些证据，接手的人才能判断这次改动能不能上线。</p>
+            <div class="channels" aria-label="木白的其他主页">
+              <a href="https://x.com/muzig012046" target="_blank" rel="noopener">X · @muzig012046 ↗</a>
+              <a href="https://www.zhihu.com/people/nextleaf" target="_blank" rel="noopener">知乎 ↗</a>
+              <a href="https://github.com/muzig" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+            <div class="row">
+              <span>有所生长，有所留白。</span>
+              <a class="entry" href="mailto:muzig012046@gmail.com">给我写信 ↗</a>
+            </div>
+          </div>
+        </section>
+        <footer>
+          <span class="mono">© 2026 木白 × MUZIG　 /　 ATRIUM 2.0</span>
+          <div class="row">
+            <a href="https://x.com/muzig012046">X ↗</a><a href="https://github.com/muzig">GitHub ↗</a><a href="https://www.zhihu.com/people/nextleaf">知乎 ↗</a><a href="#">回到顶部 ↑</a>
+          </div>
+        </footer>
+      </div>
     </main>
-    <SiteFooter />
-  </div>
-  <script>
-    const search = document.querySelector<HTMLInputElement>('#search');
-    const filters = [...document.querySelectorAll<HTMLButtonElement>('.filter')];
-    const stories = [...document.querySelectorAll<HTMLElement>('.story')];
-    const empty = document.querySelector<HTMLElement>('#empty');
-    let topic = 'all';
-    const update = () => {
-      const query = search?.value.trim().toLocaleLowerCase('zh-CN') ?? '';
-      let visible = 0;
-      stories.forEach((story) => {
-        const show = (topic === 'all' || story.dataset.topic === topic) && (!query || story.textContent?.toLocaleLowerCase('zh-CN').includes(query));
-        story.hidden = !show;
-        if (show) visible += 1;
-      });
-      if (empty) empty.style.display = visible ? 'none' : 'block';
-    };
-    filters.forEach((button) => button.addEventListener('click', () => {
-      topic = button.dataset.filter ?? 'all';
-      filters.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-      update();
-    }));
-    search?.addEventListener('input', update);
-  </script>
-</BaseLayout>
+    <dialog id="modal">
+      <button class="close" aria-label="关闭" onclick="modal.close()">×</button>
+      <div id="inside"></div>
+    </dialog>
+    <script is:inline src="/atrium/valley.js"></script>
+    <script is:inline src="/atrium/home.js?v=root1"></script>
+  </body>
+</html>
