@@ -37,8 +37,8 @@ const projects = [
   [
     "游戏研发工作台",
     "游戏研发",
-    "让 AI 参与从需求整理到交付验收的过程。",
-    "以一个游戏功能为例，先明确策划目标，再为研发和测试分配独立任务。每一步交付都保留对应的验证记录。下方是简化的流程演示。",
+    "让多个 AI Agent 分工开发、测试和审查。",
+    "以给 RPC 框架增加超时重试为例，看看不同 Agent 怎么交接任务，以及审查时需要哪些证据。",
     '<g stroke="#192e44" stroke-width="3" stroke-linejoin="round">' +
       Array.from({ length: 9 }, (_, i) => {
         let x = 195 + ((i % 3) - Math.floor(i / 3)) * 61,
@@ -135,7 +135,7 @@ function project(i) {
       "</p>" +
       [
         '<div class=row><a class=cta href="https://muzig.github.io/" target=_blank>阅读博客 ↗</a><a href="https://github.com/muzig" target=_blank>GitHub ↗</a></div>',
-        "<details open><summary>01　策划</summary>设计一个限时采集活动，明确积分与奖励规则。</details><details><summary>02　研发</summary>实现积分累加、排名和奖励发放。</details><details><summary>03　验收</summary>模拟断线重连、重复领取与跨日结算。</details>",
+        "<details open><summary>01　明确边界</summary>只允许标记为幂等的请求在超时后重试，所有尝试共用同一个截止时间。</details><details><summary>02　分工实现与测试</summary>开发 Agent 修改调用逻辑，测试 Agent 模拟响应丢失，记录请求次数和总耗时。</details><details><summary>03　独立审查</summary>审查 Agent 对照任务书检查代码和测试记录。若缺少非幂等请求的验证，退回补测。</details>",
         "<button class=cta onclick=\"this.textContent='已加入演示日程 ✓';this.disabled=true;eventline.hidden=false\">明天下午三点，整理开发手记 ＋</button><p id=eventline hidden>明天 · 15:00　整理开发手记</p>",
       ][i],
   );
@@ -155,7 +155,7 @@ function now() {
   show(
     "NOW / 2026.12",
     "最近在做什么",
-    '<h3>木白的数字主页</h3><p>在「木白造物」展示项目，在「木白手记」整理游戏研发和 AI 实践。</p><h3>独立开发实验</h3><p>先把想法做成小演示，收集试用反馈，再决定哪些功能值得继续做。</p><p><a href="https://x.com/muzig012046" target="_blank" rel="noopener">在 X 看开发记录 ↗</a></p><button class=cta onclick="modal.close()">返回主页 →</button>',
+    '<h3>木白的数字主页</h3><p>在「木白手记」整理 Go 服务端框架的设计经验，记录 AI Agent 如何参与游戏研发。</p><h3>独立开发实验</h3><p>先把想法做成小演示，收集试用反馈，再决定哪些功能值得继续做。</p><p><a href="https://x.com/muzig012046" target="_blank" rel="noopener">在 X 看开发记录 ↗</a></p><button class=cta onclick="modal.close()">返回主页 →</button>',
   );
 }
 articles.innerHTML = [
