@@ -35,10 +35,10 @@ const projects = [
     "#eeb385",
   ],
   [
-    "游戏研发工作台",
-    "游戏研发",
-    "让多个 AI Agent 分工开发、测试和审查。",
-    "以给 RPC 框架增加超时重试为例，看看不同 Agent 怎么交接任务，以及审查时需要哪些证据。",
+    "AI 协作工作台",
+    "AI 实验",
+    "让多个 AI Agent 分工拆解、实现与验收。",
+    "以一次游戏活动功能迭代为例，看看不同 Agent 怎么拆解任务、交接验证记录，让最终交付可预期。",
     '<g stroke="#192e44" stroke-width="3" stroke-linejoin="round">' +
       Array.from({ length: 9 }, (_, i) => {
         let x = 195 + ((i % 3) - Math.floor(i / 3)) * 61,
@@ -95,7 +95,7 @@ function showFogport() {
     <p class="muted">已通过 TapTap Play 本地预检。以上画面来自本地试玩，暂未开放在线试玩。</p>`);
 }
 function filter(v) {
-  filters.innerHTML = ["全部", "游戏作品", "游戏研发", "个人工具"]
+  filters.innerHTML = ["全部", "游戏作品", "AI 实验", "个人工具"]
     .map(
       (s) =>
         '<button class="' +
@@ -154,7 +154,7 @@ function project(i) {
       "</p>" +
       [
         '<div class=row><a class=cta href="/#writing" onclick="modal.close()">阅读手记 ↓</a><a href="https://github.com/muzig" target=_blank>GitHub ↗</a></div>',
-        "<details open><summary>01　明确边界</summary>只允许标记为幂等的请求在超时后重试，所有尝试共用同一个截止时间。</details><details><summary>02　分工实现与测试</summary>开发 Agent 修改调用逻辑，测试 Agent 模拟响应丢失，记录请求次数和总耗时。</details><details><summary>03　独立审查</summary>审查 Agent 对照任务书检查代码和测试记录。若缺少非幂等请求的验证，退回补测。</details>",
+        "<details open><summary>01　明确目标与规则</summary>先界定一次限时活动的核心玩法、积分规则和预期体验边界。</details><details><summary>02　分工实现与验证</summary>不同 Agent 分别负责功能实现与边界场景测试，模拟断线重连、重复领取与跨日结算。</details><details><summary>03　独立审查</summary>审查 Agent 对照目标清单检查改动与测试记录，证据不全则退回补充。</details>",
         "<button class=cta onclick=\"this.textContent='已加入演示日程 ✓';this.disabled=true;eventline.hidden=false\">明天下午三点，整理开发手记 ＋</button><p id=eventline hidden>明天 · 15:00　整理开发手记</p>",
       ][i],
   );
@@ -163,7 +163,7 @@ function now() {
   show(
     "NOW / 2026.12",
     "最近在做什么",
-    '<h3>木白的数字主页</h3><p>在「木白手记」整理 Go 服务端框架的设计经验，记录 AI Agent 如何参与游戏研发。</p><h3>独立开发实验</h3><p>先把想法做成小演示，收集试用反馈，再决定哪些功能值得继续做。</p><p><a href="https://x.com/muzig012046" target="_blank" rel="noopener">在 X 看开发记录 ↗</a></p><button class=cta onclick="modal.close()">返回主页 →</button>',
+    '<h3>主业与转型</h3><p>主业转向游戏产品运营，重点关注玩家体验、内容反馈和产品长期留存。</p><h3>AI 与独立实验</h3><p>继续用 AI 搭建提效工作流、做小工具和独立小游戏，先把想法做成能试用的原型，看真实反馈再决定下一步。</p><p><a href="https://x.com/muzig012046" target="_blank" rel="noopener">在 X 看近况记录 ↗</a></p><button class=cta onclick="modal.close()">返回主页 →</button>',
   );
 }
 

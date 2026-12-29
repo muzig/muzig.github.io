@@ -542,11 +542,18 @@ dialog h3 {
     bottom: 10px;
     z-index: 1;
   }
+  .status .row {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
   .status span {
     font-size: 13px;
+    flex: 1 1 100%;
+    order: 3;
   }
   .status button {
-    display: none;
+    font-size: 13px;
+    color: var(--red);
   }
   .cards {
     grid-template-columns: 1fr;
